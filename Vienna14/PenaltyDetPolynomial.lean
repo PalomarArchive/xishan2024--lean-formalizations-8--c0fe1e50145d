@@ -28,8 +28,8 @@ theorem mvPolynomial_real_eval_continuous {κ : Type*} (p : MvPolynomial κ ℝ)
   intro u hu
   exact continuous_const.mul (continuous_finsetProd _ (fun i _ => (continuous_apply i).pow _))
 
-/-- A single, fixed symbolic polynomial in the penalty parameter is nonzero
-uniformly over a compact model path whenever its leading coefficient is. -/
+/-- If the leading coefficient is nonzero along the compact model path, the fixed symbolic
+polynomial is uniformly nonzero there for all sufficiently large penalty parameters. -/
 theorem compact_symbolic_polynomial_eventually_nonzero {κ : Type*}
     (D : Set (κ → ℝ)) (hD : IsCompact D) (hn : D.Nonempty)
     (Γ : Polynomial (MvPolynomial κ ℝ))
