@@ -59,3 +59,5 @@ alignment:
       lean: Palomar.ame_11_12
       module: Solution
 acknowledgements: Lean and Mathlib contributors.
+review:
+  status: "unchecked"
