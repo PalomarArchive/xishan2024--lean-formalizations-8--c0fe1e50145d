@@ -1,0 +1,25 @@
+module
+public import Vienna35.FifteenMixQ3Full00
+public import Vienna35.FifteenMixQ3Full01
+public import Vienna35.FifteenMixQ3Full02
+public import Vienna35.FifteenMixQ3Full03
+public import Vienna35.FifteenMixQ3Deficient00
+public import Vienna35.FifteenMixQ3Deficient01
+public import Vienna35.FifteenMixQ3Deficient02
+public import Vienna35.FifteenMixQ3Deficient03
+public import Vienna35.FifteenMixQ3Deficient04
+public import Vienna35.FifteenMixQ3Deficient05
+public import Vienna35.FifteenMixQ3Deficient06
+
+@[expose] public section
+namespace Vienna35.Fifteen
+
+def allQ3Full := certQ3Full000 ++ certQ3Full001 ++ certQ3Full002 ++ certQ3Full003 ++ certQ3Full004 ++ certQ3Full005 ++ certQ3Full006 ++ certQ3Full007 ++ certQ3Full008 ++ certQ3Full009 ++ certQ3Full010 ++ certQ3Full011 ++ certQ3Full012 ++ certQ3Full013 ++ certQ3Full014 ++ certQ3Full015 ++ certQ3Full016 ++ certQ3Full017 ++ certQ3Full018 ++ certQ3Full019 ++ certQ3Full020 ++ certQ3Full021 ++ certQ3Full022 ++ certQ3Full023 ++ certQ3Full024 ++ certQ3Full025 ++ certQ3Full026 ++ certQ3Full027 ++ certQ3Full028 ++ certQ3Full029 ++ certQ3Full030 ++ certQ3Full031 ++ certQ3Full032 ++ certQ3Full033 ++ certQ3Full034 ++ certQ3Full035 ++ certQ3Full036 ++ certQ3Full037 ++ certQ3Full038
+theorem allQ3Full_ok : allQ3Full.all checkQ3 = true := by
+  simp only [allQ3Full,List.all_append,certQ3Full000_ok, certQ3Full001_ok, certQ3Full002_ok, certQ3Full003_ok, certQ3Full004_ok, certQ3Full005_ok, certQ3Full006_ok, certQ3Full007_ok, certQ3Full008_ok, certQ3Full009_ok, certQ3Full010_ok, certQ3Full011_ok, certQ3Full012_ok, certQ3Full013_ok, certQ3Full014_ok, certQ3Full015_ok, certQ3Full016_ok, certQ3Full017_ok, certQ3Full018_ok, certQ3Full019_ok, certQ3Full020_ok, certQ3Full021_ok, certQ3Full022_ok, certQ3Full023_ok, certQ3Full024_ok, certQ3Full025_ok, certQ3Full026_ok, certQ3Full027_ok, certQ3Full028_ok, certQ3Full029_ok, certQ3Full030_ok, certQ3Full031_ok, certQ3Full032_ok, certQ3Full033_ok, certQ3Full034_ok, certQ3Full035_ok, certQ3Full036_ok, certQ3Full037_ok, certQ3Full038_ok,Bool.and_self]
+
+def allQ3Deficient := certQ3Deficient000 ++ certQ3Deficient001 ++ certQ3Deficient002 ++ certQ3Deficient003 ++ certQ3Deficient004 ++ certQ3Deficient005 ++ certQ3Deficient006 ++ certQ3Deficient007 ++ certQ3Deficient008 ++ certQ3Deficient009 ++ certQ3Deficient010 ++ certQ3Deficient011 ++ certQ3Deficient012 ++ certQ3Deficient013 ++ certQ3Deficient014 ++ certQ3Deficient015 ++ certQ3Deficient016 ++ certQ3Deficient017 ++ certQ3Deficient018 ++ certQ3Deficient019 ++ certQ3Deficient020 ++ certQ3Deficient021 ++ certQ3Deficient022 ++ certQ3Deficient023 ++ certQ3Deficient024 ++ certQ3Deficient025 ++ certQ3Deficient026 ++ certQ3Deficient027 ++ certQ3Deficient028 ++ certQ3Deficient029 ++ certQ3Deficient030 ++ certQ3Deficient031 ++ certQ3Deficient032 ++ certQ3Deficient033 ++ certQ3Deficient034 ++ certQ3Deficient035 ++ certQ3Deficient036 ++ certQ3Deficient037 ++ certQ3Deficient038 ++ certQ3Deficient039 ++ certQ3Deficient040 ++ certQ3Deficient041 ++ certQ3Deficient042 ++ certQ3Deficient043 ++ certQ3Deficient044 ++ certQ3Deficient045 ++ certQ3Deficient046 ++ certQ3Deficient047 ++ certQ3Deficient048 ++ certQ3Deficient049 ++ certQ3Deficient050 ++ certQ3Deficient051 ++ certQ3Deficient052 ++ certQ3Deficient053 ++ certQ3Deficient054 ++ certQ3Deficient055 ++ certQ3Deficient056 ++ certQ3Deficient057 ++ certQ3Deficient058 ++ certQ3Deficient059 ++ certQ3Deficient060 ++ certQ3Deficient061 ++ certQ3Deficient062
+theorem allQ3Deficient_ok : allQ3Deficient.all checkQ3 = true := by
+  simp only [allQ3Deficient,List.all_append,certQ3Deficient000_ok, certQ3Deficient001_ok, certQ3Deficient002_ok, certQ3Deficient003_ok, certQ3Deficient004_ok, certQ3Deficient005_ok, certQ3Deficient006_ok, certQ3Deficient007_ok, certQ3Deficient008_ok, certQ3Deficient009_ok, certQ3Deficient010_ok, certQ3Deficient011_ok, certQ3Deficient012_ok, certQ3Deficient013_ok, certQ3Deficient014_ok, certQ3Deficient015_ok, certQ3Deficient016_ok, certQ3Deficient017_ok, certQ3Deficient018_ok, certQ3Deficient019_ok, certQ3Deficient020_ok, certQ3Deficient021_ok, certQ3Deficient022_ok, certQ3Deficient023_ok, certQ3Deficient024_ok, certQ3Deficient025_ok, certQ3Deficient026_ok, certQ3Deficient027_ok, certQ3Deficient028_ok, certQ3Deficient029_ok, certQ3Deficient030_ok, certQ3Deficient031_ok, certQ3Deficient032_ok, certQ3Deficient033_ok, certQ3Deficient034_ok, certQ3Deficient035_ok, certQ3Deficient036_ok, certQ3Deficient037_ok, certQ3Deficient038_ok, certQ3Deficient039_ok, certQ3Deficient040_ok, certQ3Deficient041_ok, certQ3Deficient042_ok, certQ3Deficient043_ok, certQ3Deficient044_ok, certQ3Deficient045_ok, certQ3Deficient046_ok, certQ3Deficient047_ok, certQ3Deficient048_ok, certQ3Deficient049_ok, certQ3Deficient050_ok, certQ3Deficient051_ok, certQ3Deficient052_ok, certQ3Deficient053_ok, certQ3Deficient054_ok, certQ3Deficient055_ok, certQ3Deficient056_ok, certQ3Deficient057_ok, certQ3Deficient058_ok, certQ3Deficient059_ok, certQ3Deficient060_ok, certQ3Deficient061_ok, certQ3Deficient062_ok,Bool.and_self]
+
+end Vienna35.Fifteen

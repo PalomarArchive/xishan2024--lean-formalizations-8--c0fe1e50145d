@@ -1,4 +1,12 @@
 module
+public import Vienna14.ExecutableVienna14Outcome
+public import Vienna35.ThirteenComplete
+public import Vienna35.FifteenAME
+public import Vienna35.GeneralOddComplete
+public import Vienna14.Vienna14Main
+public import Vienna14.ExecutableCodeObjective
+public import Vienna14.ExecutableRoundedDecision
+public import Vienna14.ExecutableOuterCoordinate
 public import Vienna14.CompressionTheorem
 public import Vienna14.FiniteRationalTests
 public import Vienna14.ManyErrorExact
@@ -44,5 +52,36 @@ theorem ame_integer_criterion {n d : ℕ} (hn : 2 ≤ n) (hd : 2 ≤ d) :
 
 theorem ame_11_12 : AME ameVector := by
   exact Vienna35.Eleven.ame11_12
+
+theorem ame_13_range {d : ℕ} (hd : 139 ≤ d) :
+    ∃ v : Config 13 d → ℂ, AME v := by
+  exact Vienna35.ame13_manuscript_range d hd
+
+theorem ame_15_range {d : ℕ} (hd : 26671 ≤ d) :
+    ∃ v : Config 15 d → ℂ, AME v := by
+  exact Vienna35.ame15_range hd
+
+theorem ame_odd_range {k d : ℕ} (hk : 0 < k) (hd : 1 + oddManuscriptM k * oddManuscriptJstar k ≤ d) :
+    ∃ v : Config (2*k+1) d → ℂ, AME v := by
+  exact Vienna35.ame_odd_manuscript_range hk hd
+
+theorem exact_worst_case {n e : ℕ} (hn : 0 < n) (he : e ≤ n*n) :
+    let k := blockCeil n (e*e+1)
+    let δ := (e*e+1)*k-n
+    let b := min k δ
+    if e < n then
+      if k ≤ 2 ∨ b*(2*δ-b) ≤ e*e then
+        ExactDimensionalGuarantee n e k
+      else
+        ∃ L : Finset (ErrorCoord n e → ℤ),
+          L.card ≤ (3+4*e+8*(4*(2*n*k)+7)*5^(2*n*k))^(2*e*n^2) ∧
+          ExactDimensionalGuarantee n e (k-1 + ∏ v ∈ L, binaryCodeFactor n k e v) ∧
+          ∀ v ∈ L, binaryCodeFactor n k e v = 0 →
+            LinearIndependent ℂ (coordinatesToErrors (fun i => (v i:ℝ))) ∧
+            ∀ j (X : Frame n j), Isometry X →
+              Corrects X (Submodule.span ℂ (Set.range (coordinatesToErrors (fun i => (v i:ℝ))))) →
+              j ≤ k-1
+    else ExactDimensionalGuarantee n e 1 := by
+  exact Vienna14.vienna14_exact_worst_case hn he
 
 end Palomar

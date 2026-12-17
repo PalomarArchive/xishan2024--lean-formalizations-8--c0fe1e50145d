@@ -8,7 +8,11 @@
     "Palomar.exact_two_errors_13",
     "Palomar.exact_two_errors_18",
     "Palomar.ame_integer_criterion",
-    "Palomar.ame_11_12"
+    "Palomar.ame_11_12",
+    "Palomar.ame_13_range",
+    "Palomar.ame_15_range",
+    "Palomar.ame_odd_range",
+    "Palomar.exact_worst_case"
   ],
   "permitted_axioms": [
     "propext",

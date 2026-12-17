@@ -11,9 +11,12 @@ project:
     equivalent to passing the rational coefficient-sign tests on every model in that set. The exact
     guaranteed code dimension is 1 for 0 < n <= e <= n^2, and is 3 and 4 for
     two independent errors in dimensions 13 and 18, respectively.
+    The unrestricted worst-case dimension follows the exact direct and finite-sign-test cases.
     For every n,d >= 2, existence of an absolutely maximally entangled state
     of n parties of local dimension d is equivalent to an explicit integer
-    comparison at a specified order. An explicit AME(11,12) state is verified.
+    comparison at a specified order. The explicit AME(11,12) construction, the
+    continuous ranges for thirteen and fifteen parties, and the sufficient
+    continuous range for all odd party counts are verified.
 classification:
   arxiv: ["quant-ph"]
 sources:
@@ -23,17 +26,27 @@ sources:
     type: technical-note
     location: "https://doi.org/10.5281/zenodo.25294971"
     relationship: formalizes
-    note: "Version 1. The Comparator checks the scalar compression, finite-rank criterion, and listed exact values."
+    note: "Version 1. The Comparator checks the scalar compression, finite-rank criterion, the listed exact values, and the general exact dimension."
   - title: "An Integer Criterion for Absolutely Maximally Entangled States"
     authors: ["Yu-Xuan Zhang"]
     id: "10.5281/zenodo.25297375"
     type: technical-note
     location: "https://doi.org/10.5281/zenodo.25297375"
     relationship: formalizes
-    note: "Version 1. The Comparator checks the integer criterion and the explicit AME(11,12) construction."
+    note: "Version 1. The Comparator checks the integer criterion, the explicit AME(11,12) construction, and three continuous ranges."
 status:
-  scope: Seven Comparator targets covering the scalar compression and finite rank test, three exact guaranteed-dimension results, the integer AME criterion, and AME(11,12).
+  scope: Eleven Comparator targets, including the general exact guaranteed dimension and all five AME results.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      framework: ChatGPT
+      tool_setup: The formalization used Lean and Mathlib. AI’s role was to help translate the source material into Lean.
+      prompting_notes: Mathematical scope and source interpretation were guided by the maintainer.
+review:
+  status: maintainer-reviewed
+  notes: The maintainer reviewed this version.
+
 alignment:
   namespace: Palomar
   statements:
@@ -58,12 +71,16 @@ alignment:
     - source: "An Integer Criterion for Absolutely Maximally Entangled States: AME(11,12)"
       lean: Palomar.ame_11_12
       module: Solution
+    - source: "An Integer Criterion for Absolutely Maximally Entangled States: thirteen-party continuous range"
+      lean: Palomar.ame_13_range
+      module: Solution
+    - source: "An Integer Criterion for Absolutely Maximally Entangled States: fifteen-party continuous range"
+      lean: Palomar.ame_15_range
+      module: Solution
+    - source: "An Integer Criterion for Absolutely Maximally Entangled States: general odd-party continuous range"
+      lean: Palomar.ame_odd_range
+      module: Solution
+    - source: "Exact Code Dimensions for Tough Error Models: general exact guaranteed dimension"
+      lean: Palomar.exact_worst_case
+      module: Solution
 acknowledgements: Lean and Mathlib contributors.
-automation:
-  methods:
-    - method: agent
-      framework: ChatGPT
-      tool_setup: The formalization used Lean and Mathlib. AI’s role was to help translate the source material into Lean.
-      prompting_notes: Mathematical scope and source interpretation were guided by the maintainer.
-review:
-  status: "maintainer-reviewed"

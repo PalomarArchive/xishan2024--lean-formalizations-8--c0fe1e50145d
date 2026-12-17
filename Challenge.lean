@@ -1,4 +1,6 @@
 module
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.DirectSum.LinearMap
@@ -770,6 +772,42 @@ def ameVector (x : Config 11 12) : ℂ :=
 end
 end Vienna35.Eleven
 end
+namespace Vienna14
+noncomputable section
+open Matrix
+open scoped BigOperators Matrix
+
+def blockCeil (n d : ℕ) : ℕ := (n+d-1)/d
+
+def ExactDimensionalGuarantee (n e k : ℕ) : Prop :=
+  (∀ a : Fin e → Square n, LinearIndependent ℂ a →
+    ∃ X : Frame n k, Isometry X ∧ Corrects X (Submodule.span ℂ (Set.range a))) ∧
+  ∃ a : Fin e → Square n, LinearIndependent ℂ a ∧
+    ∀ (j : ℕ) (X : Frame n j), Isometry X →
+      Corrects X (Submodule.span ℂ (Set.range a)) → j ≤ k
+
+abbrev binaryCodeFactor (n k e : ℕ) (v : ErrorCoord n e → ℤ) : ℕ := by
+  classical
+  exact if integerModelRationalCoefficientTest n k e v then 1 else 0
+end
+end Vienna14
+
+namespace Vienna35
+open scoped BigOperators Classical
+
+def oddPrimeBound (k p : ℕ) : ℕ := if p = 2 then 2*k else k
+
+def oddPrimes (k : ℕ) : Finset ℕ :=
+  (Finset.range (2*k+1)).filter (fun p => p.Prime ∧ p ≤ oddPrimeBound k p)
+
+def oddManuscriptM (k : ℕ) : ℕ :=
+  ∏ p ∈ oddPrimes k, p ^ Nat.log p (oddPrimeBound k p)
+
+def oddManuscriptJstar (k : ℕ) : ℕ :=
+  ⌊((Nat.choose (2*k+1) k : ℚ) *
+      ((∏ p ∈ oddPrimes k, (1 + (p : ℚ)⁻¹)) - 1))⌋₊
+end Vienna35
+
 open Vienna14 Vienna35 Vienna35.Eleven
 open Matrix
 open scoped BigOperators Matrix
@@ -800,4 +838,35 @@ theorem ame_integer_criterion {n d : ℕ} (hn : 2 ≤ n) (hd : 2 ≤ d) :
   sorry
 theorem ame_11_12 : AME ameVector := by
   sorry
+theorem ame_13_range {d : ℕ} (hd : 139 ≤ d) :
+    ∃ v : Config 13 d → ℂ, AME v := by
+  sorry
+
+theorem ame_15_range {d : ℕ} (hd : 26671 ≤ d) :
+    ∃ v : Config 15 d → ℂ, AME v := by
+  sorry
+
+theorem ame_odd_range {k d : ℕ} (hk : 0 < k) (hd : 1 + oddManuscriptM k * oddManuscriptJstar k ≤ d) :
+    ∃ v : Config (2*k+1) d → ℂ, AME v := by
+  sorry
+
+theorem exact_worst_case {n e : ℕ} (hn : 0 < n) (he : e ≤ n*n) :
+    let k := blockCeil n (e*e+1)
+    let δ := (e*e+1)*k-n
+    let b := min k δ
+    if e < n then
+      if k ≤ 2 ∨ b*(2*δ-b) ≤ e*e then
+        ExactDimensionalGuarantee n e k
+      else
+        ∃ L : Finset (ErrorCoord n e → ℤ),
+          L.card ≤ (3+4*e+8*(4*(2*n*k)+7)*5^(2*n*k))^(2*e*n^2) ∧
+          ExactDimensionalGuarantee n e (k-1 + ∏ v ∈ L, binaryCodeFactor n k e v) ∧
+          ∀ v ∈ L, binaryCodeFactor n k e v = 0 →
+            LinearIndependent ℂ (coordinatesToErrors (fun i => (v i:ℝ))) ∧
+            ∀ j (X : Frame n j), Isometry X →
+              Corrects X (Submodule.span ℂ (Set.range (coordinatesToErrors (fun i => (v i:ℝ))))) →
+              j ≤ k-1
+    else ExactDimensionalGuarantee n e 1 := by
+  sorry
+
 end Palomar
