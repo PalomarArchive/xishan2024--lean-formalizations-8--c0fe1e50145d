@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.scalar_compression",
+    "Palomar.finite_rank_criterion",
+    "Palomar.exact_many_errors",
+    "Palomar.exact_two_errors_13",
+    "Palomar.exact_two_errors_18",
+    "Palomar.ame_integer_criterion",
+    "Palomar.ame_11_12"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

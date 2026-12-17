@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: "Guaranteed Quantum Code Dimensions and an Integer Criterion for AME States"
+  authors: ["Yu-Xuan Zhang"]
+  license: MIT
+  responsible_maintainers: ["Yu-Xuan Zhang"]
+  description: >-
+    A simultaneous scalar compression exists for a Hermitian family under
+    an explicit rank condition. For positive candidate rank, universal
+    correctability for independent errors is equivalent to finitely many
+    rational coefficient-sign tests on integer-coordinate models. The exact
+    guaranteed code dimension is 1 for 0 < n <= e <= n^2, and is 3 and 4 for
+    two independent errors in dimensions 13 and 18, respectively.
+    For every n,d >= 2, existence of an absolutely maximally entangled state
+    of n parties of local dimension d is equivalent to an explicit integer
+    comparison at a specified order. An explicit AME(11,12) state is verified.
+classification:
+  arxiv: ["quant-ph"]
+sources:
+  - title: "Exact Code Dimensions for Tough Error Models"
+    authors: ["Yu-Xuan Zhang"]
+    id: "10.5281/zenodo.25294971"
+    type: technical-note
+    location: "https://doi.org/10.5281/zenodo.25294971"
+    relationship: formalizes
+    note: "Version 1. The Comparator checks the scalar compression, finite-rank criterion, and listed exact values."
+  - title: "An Integer Criterion for Absolutely Maximally Entangled States"
+    authors: ["Yu-Xuan Zhang"]
+    id: "10.5281/zenodo.25297375"
+    type: technical-note
+    location: "https://doi.org/10.5281/zenodo.25297375"
+    relationship: formalizes
+    note: "Version 1. The Comparator checks the integer criterion and the explicit AME(11,12) construction."
+status:
+  scope: Seven Comparator targets covering the scalar compression and finite rank test, three exact guaranteed-dimension results, the integer AME criterion, and AME(11,12).
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+alignment:
+  namespace: Palomar
+  statements:
+    - source: "Exact Code Dimensions for Tough Error Models: scalar compression"
+      lean: Palomar.scalar_compression
+      module: Solution
+    - source: "Exact Code Dimensions for Tough Error Models: finite rational coefficient criterion"
+      lean: Palomar.finite_rank_criterion
+      module: Solution
+    - source: "Exact Code Dimensions for Tough Error Models: n <= e <= n^2"
+      lean: Palomar.exact_many_errors
+      module: Solution
+    - source: "Exact Code Dimensions for Tough Error Models: two errors in dimension 13"
+      lean: Palomar.exact_two_errors_13
+      module: Solution
+    - source: "Exact Code Dimensions for Tough Error Models: two errors in dimension 18"
+      lean: Palomar.exact_two_errors_18
+      module: Solution
+    - source: "An Integer Criterion for Absolutely Maximally Entangled States: existence iff the integer comparison"
+      lean: Palomar.ame_integer_criterion
+      module: Solution
+    - source: "An Integer Criterion for Absolutely Maximally Entangled States: AME(11,12)"
+      lean: Palomar.ame_11_12
+      module: Solution
+acknowledgements: Lean and Mathlib contributors.
