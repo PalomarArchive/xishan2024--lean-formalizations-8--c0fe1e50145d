@@ -60,4 +60,4 @@ alignment:
       module: Solution
 acknowledgements: Lean and Mathlib contributors.
 review:
-  status: "unchecked"
+  status: "maintainer-reviewed"
