@@ -32,8 +32,7 @@ private theorem quotient_monomial_scalar {ι : Type*} (I : Ideal (MvPolynomial �
   change _ = C r * _
   rw [C_mul_monomial, mul_one]
 
-/-- Degree-decreasing replacement proves the bounded monomials span.
-This does not yet assert that they are independent. -/
+/-- Degree-decreasing replacement proves the bounded monomials span. -/
 theorem boundedMonomial_span_purePowerQuotient {ι : Type*} [Fintype ι] (q : ℕ)
     (g : ι → MvPolynomial ι ℝ) (hg : ∀ i, (g i).totalDegree < q) :
     Submodule.span ℝ (Set.range fun a : ι → Fin q =>
